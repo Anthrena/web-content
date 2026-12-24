@@ -1,0 +1,61 @@
+header:
+  - label: Desk
+    href: /desk
+  - label: How it works
+    href: "/#how"
+  - label: Sample
+    href: /desk/demo
+  - label: Partners
+    href: /partner
+  - label: Research
+    href: /research
+  - label: Programs
+    href: /programs
+  - label: Products
+    items:
+      - label: Anthrena Desk
+        href: /desk
+        note: "Open Excel or CSV. The file stays on this computer."
+        icon: /desk/img/Desk%20Icon.svg
+      - label: Anthrena Studio
+        href: /studio
+        note: "Analytics for a whole team, on your servers."
+        icon: /studio/img/Group.svg
+cta:
+  label: Talk to us
+  href: /contact
+footer:
+  slogan: "Intelligence that thinks ahead. Built for teams that refuse to settle for surface-level answers."
+  groups:
+    - title: "Product"
+      links:
+        - label: Anthrena
+          href: /
+        - label: Anthrena Desk
+          href: /desk
+        - label: Anthrena Viewer
+          href: /viewer
+        - label: Anthrena Studio
+          href: /studio
+    - title: "Company"
+      links:
+        - label: About
+          href: /about
+        - label: Research
+          href: /research
+        - label: Programs
+          href: /programs
+        - label: Partners
+          href: /partner
+        - label: Blog
+          href: /blog
+        - label: Support
+          href: /support
+    - title: "Legal"
+      links:
+        - label: Privacy
+          href: /privacy
+        - label: Terms
+          href: /terms
+        - label: Security
+          href: "/privacy#security"

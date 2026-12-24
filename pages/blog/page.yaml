@@ -1,0 +1,5 @@
+title: "Anthrena Blog"
+path: /blog
+layout: blog-index
+tag: Blog
+description: "Guides to the .asbx workbook format, Anthrena Desk Viewer, AI reasoning, and augmented analytics."

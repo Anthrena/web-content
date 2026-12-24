@@ -1,0 +1,23 @@
+title: "How to Open .asbx Files Online (No Install) — Anthrena Desk Viewer"
+description: "Open .asbx files in your browser with Anthrena Desk Viewer: drop the file, browse, or use a share link. Step-by-step for Windows, Mac, and Linux — no Anthrena Desk install required to view."
+publishedAt: "2026-09-23"
+author: Anthrena
+banner: /asbx.png
+keywords:
+  - how to open asbx
+  - open asbx file
+  - asbx viewer
+  - open asbx online
+  - asbx file opener
+faq:
+  - question: "How do I open an .asbx file?"
+    answer: "Go to Anthrena Desk Viewer at anthrena.com/viewer, then drop your .asbx file onto the page or choose Open .asbx. The workbook opens in Presentation view in the browser."
+  - question: "Do I need to install Anthrena Desk to open .asbx?"
+    answer: "Not to view. Desk Viewer opens .asbx files online without installing Desk. Download Desk or use Studio when you need to edit the workbook."
+  - question: "Can Excel or Google Sheets open .asbx?"
+    answer: "No. Spreadsheet apps do not open .asbx. Use Anthrena Desk Viewer in the browser, or Anthrena Desk / Studio on your computer."
+cta:
+  heading: "Open an .asbx file now"
+  body: "Anthrena Desk Viewer opens workbooks in the browser — drop a file or use a share link. No install."
+  href: /viewer
+  label: Open Desk Viewer

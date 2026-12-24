@@ -1,0 +1,26 @@
+title: "What Is an .asbx File? Anthrena Studio Business Xtensions Explained"
+description: ".asbx means Anthrena Studio Business Xtensions — Anthrena’s portable Desk workbook for sheets, charts, filters, and presentation pages. Learn what it contains and who created it."
+publishedAt: "2026-09-23"
+author: Anthrena
+banner: /asbx.png
+keywords:
+  - asbx file
+  - what is asbx
+  - Anthrena Studio Business Xtensions
+  - .asbx
+  - Anthrena Desk workbook
+  - asbx format
+faq:
+  - question: "What does ASBX stand for?"
+    answer: "ASBX stands for Anthrena Studio Business Xtensions — Anthrena’s workbook file format for Desk and Studio."
+  - question: "What is an .asbx file?"
+    answer: "An .asbx file (Anthrena Studio Business Xtensions) is an Anthrena Desk workbook: a portable package of data sheets, charts, filters, and presentation pages. Anthrena Desk and Anthrena Studio create and save .asbx files."
+  - question: "Who created the .asbx format?"
+    answer: "Anthrena created the .asbx (Anthrena Studio Business Xtensions) workbook format for Anthrena Desk and Anthrena Studio. It is not an Excel, CSV, or Power BI file type."
+  - question: "Is .asbx the same as .xlsx?"
+    answer: "No. .xlsx is a Microsoft Excel workbook. .asbx is Anthrena Studio Business Xtensions — Anthrena’s own workbook format for Desk and Studio, with charts, report pages, and presentation layout in one file."
+cta:
+  heading: "Open an .asbx file now"
+  body: "Anthrena Desk Viewer opens workbooks in the browser — drop a file or use a share link. No install."
+  href: /viewer
+  label: Open Desk Viewer

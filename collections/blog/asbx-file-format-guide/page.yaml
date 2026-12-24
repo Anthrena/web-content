@@ -1,0 +1,24 @@
+title: ".asbx File Format Guide: Structure, Security, and Anthrena Workbooks"
+description: "Technical overview of the Anthrena .asbx workbook format — what is inside, how Desk signs and wraps files, plugin report pages, and how Viewer opens them safely in the browser."
+publishedAt: "2026-09-23"
+author: Anthrena
+banner: /asbx.png
+keywords:
+  - asbx format
+  - asbx file extension
+  - Anthrena Studio Business Xtensions
+  - Anthrena asbx
+  - asbx workbook
+  - asbx structure
+faq:
+  - question: "What does the .asbx file extension mean?"
+    answer: ".asbx is Anthrena Studio Business Xtensions — Anthrena’s workbook extension for Desk and Studio. Files package sheet data, visuals, filters, and report pages into one portable container."
+  - question: "Is an .asbx file encrypted?"
+    answer: "Shareable .asbx containers use Anthrena’s wrap format so the workbook package is protected in transit. Open only files from people and systems you trust."
+  - question: "Can .asbx include Optima or Axon reports?"
+    answer: "Yes. Desk can save Answer Report and Model Report pages inside the same .asbx. Anthrena Desk Viewer can present those document pages when you open the file."
+cta:
+  heading: "Open an .asbx file now"
+  body: "Anthrena Desk Viewer opens workbooks in the browser — drop a file or use a share link. No install."
+  href: /viewer
+  label: Open Desk Viewer

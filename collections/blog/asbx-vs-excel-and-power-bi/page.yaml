@@ -1,0 +1,23 @@
+title: ".asbx vs Excel and Power BI: When to Use an Anthrena Workbook"
+description: "Compare Anthrena .asbx workbooks with Excel .xlsx and Power BI .pbix — portability, privacy, presentation pages, and when Desk Viewer is the right way to share analytics."
+publishedAt: "2026-09-23"
+author: Anthrena
+banner: /asbx.png
+keywords:
+  - asbx vs xlsx
+  - asbx vs pbix
+  - Anthrena vs Excel
+  - portable analytics workbook
+  - offline analytics file
+faq:
+  - question: "Should I convert .asbx to Excel?"
+    answer: "You usually should not. .asbx keeps charts, filters, and presentation pages together for Anthrena. Export or rebuild in Excel only if you need a spreadsheet-only handoff."
+  - question: "Is .asbx a Power BI file?"
+    answer: "No. Power BI uses .pbix. Anthrena Desk uses .asbx. They are different products and formats."
+  - question: "What is the best way to share an .asbx file?"
+    answer: "Send the file for someone to open in Desk Viewer, or publish a hosted .asbx and share a /viewer?url=… link. Embed is available for public HTTPS workbooks."
+cta:
+  heading: "Open an .asbx file now"
+  body: "Anthrena Desk Viewer opens workbooks in the browser — drop a file or use a share link. No install."
+  href: /viewer
+  label: Open Desk Viewer
