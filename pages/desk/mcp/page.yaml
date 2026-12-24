@@ -1,0 +1,4 @@
+title: Connect an agent to Anthrena Desk
+path: /desk/mcp
+layout: desk
+description: "Claude, ChatGPT, or your own agent can read a file that stays in Desk. You approve each change. Charts are saved in your workbook."

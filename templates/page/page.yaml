@@ -1,0 +1,5 @@
+title: "Page title"
+path: /page-slug
+layout: article
+tag: "Page title"
+description: "One sentence for search results."

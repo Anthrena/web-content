@@ -1,0 +1,4 @@
+title: "Security in Anthrena Desk"
+path: /desk/security
+layout: desk
+description: "The workbook stays on this computer. Credentials are encrypted, plugins are signed, and crash reports go out only if you send them."

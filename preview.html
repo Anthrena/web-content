@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anthrena content preview</title>
+    <style>
+      :root {
+        --forest: #12291d;
+        --gold: #c9a24b;
+        --ivory: #f6f3eb;
+        --paper: #fbfaf6;
+        --ink: #1a1a1a;
+        --muted: #555;
+        --line: rgba(18, 41, 29, 0.13);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font: 16px/1.5 Inter, system-ui, sans-serif;
+      }
+      header, main { max-width: 880px; margin: 0 auto; padding: 24px; }
+      header { padding-bottom: 0; }
+      h1, h2 { font-family: Georgia, serif; font-weight: 560; }
+      .kicker { color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; }
+      .note, .muted { color: var(--muted); }
+      nav, article {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin: 16px 0;
+      }
+      nav a, .page-link {
+        display: block;
+        color: var(--forest);
+        margin: 6px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="kicker">web-content</p>
+      <h1>Content preview</h1>
+      <p class="note">Serve this folder over HTTP, then open this file. This preview is only for checking copy.</p>
+    </header>
+    <main>
+      <nav id="menu">Loading menu…</nav>
+      <div id="pages">Loading pages…</div>
+      <article id="view" hidden></article>
+    </main>
+    <script>
+      const text = async (path) => {
+        const res = await fetch(path)
+        if (!res.ok) throw new Error(path + " " + res.status)
+        return res.text()
+      }
+
+      const yamlValue = (raw, key) => {
+        const match = raw.match(new RegExp("^" + key + ":\\s*(.*)$", "m"))
+        if (!match) return ""
+        return match[1].replace(/^["']|["']$/g, "").trim()
+      }
+
+      const listDirs = async (path) => {
+        const html = await text(path)
+        return [...html.matchAll(/href="([^"]+)\/"/g)]
+          .map((match) => match[1])
+          .filter((name) => name && name !== ".." && !name.includes("/"))
+      }
+
+      const collectPages = async (prefix) => {
+        const dirs = await listDirs(prefix)
+        const slugs = []
+        for (const dir of dirs) {
+          const slug = prefix === "pages/" ? dir : prefix.slice("pages/".length, -1) + "/" + dir
+          try {
+            await text("pages/" + slug + "/page.yaml")
+            slugs.push(slug)
+          } catch {}
+          try {
+            slugs.push(...(await collectPages("pages/" + slug + "/")))
+          } catch {}
+        }
+        return slugs
+      }
+
+      const showPage = async (slug) => {
+        const yaml = await text("pages/" + slug + "/page.yaml")
+        const body = await text("pages/" + slug + "/index.md").catch(() => "")
+        const copy = body ? "" : await text("pages/" + slug + "/copy.yaml").catch(() => "")
+        const view = document.getElementById("view")
+        view.hidden = false
+        view.innerHTML =
+          "<p class='kicker'>" + (yamlValue(yaml, "tag") || slug) + "</p>" +
+          "<h2>" + (yamlValue(yaml, "title") || slug) + "</h2>" +
+          "<p class='muted'>" + (yamlValue(yaml, "path") || "") + "</p>" +
+          "<pre></pre>"
+        view.querySelector("pre").textContent = body || copy || yaml
+        view.scrollIntoView({ behavior: "smooth" })
+      }
+
+      const main = async () => {
+        try {
+          const menu = await text("menus/brand.yaml")
+          document.getElementById("menu").innerHTML = "<strong>Menu file</strong><pre></pre>"
+          document.getElementById("menu").querySelector("pre").textContent = menu
+
+          const slugs = await collectPages("pages/")
+          const pages = document.getElementById("pages")
+          pages.innerHTML = "<h2>Pages</h2>"
+          for (const slug of slugs) {
+            const link = document.createElement("a")
+            link.href = "#" + slug
+            link.className = "page-link"
+            link.textContent = slug
+            link.onclick = (event) => {
+              event.preventDefault()
+              void showPage(slug)
+            }
+            pages.appendChild(link)
+          }
+        } catch (error) {
+          document.getElementById("pages").textContent =
+            "Could not read this folder. Run python3 -m http.server 4173 in web-content, then reload."
+        }
+      }
+
+      void main()
+    </script>
+  </body>
+</html>
